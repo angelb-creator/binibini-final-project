@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angel L. Binibini | My Personal Portfolio</title>
+  <meta name="description" content="Personal portfolio of Angel L. Binibini: about me, skills, projects, exhibit visit, and contact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@500;700&family=Quicksand:wght@500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pearl: '#f3f4f8',
+            silver: '#c9ccd6',
+            smoke: '#8b8f9c',
+            graphite: '#2a2a31',
+            ink: '#0b0b0d',
+            chrome: '#d6d9e2'
+          },
+          fontFamily: {
+            display: ['"Bagel Fat One"', 'cursive'],
+            body: ['Quicksand', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            pixel: ['VT323', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+
+:root {
+  --pearl: #f3f4f8;
+  --silver: #c9ccd6;
+  --smoke: #8b8f9c;
+  --graphite: #2a2a31;
+  --ink: #0b0b0d;
+  --chrome: #d6d9e2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+  background-color: var(--pearl);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='none' stroke='%23c9ccd6' stroke-width='9' stroke-dasharray='34 10' stroke-linecap='round' opacity='.55'%3E%3Ccircle cx='50' cy='60' r='24'/%3E%3Ccircle cx='190' cy='130' r='20'/%3E%3Ccircle cx='90' cy='200' r='22'/%3E%3C/g%3E%3Cg fill='%23c9ccd6' opacity='.7'%3E%3Ccircle cx='140' cy='40' r='4'/%3E%3Ccircle cx='230' cy='220' r='5'/%3E%3Ccircle cx='20' cy='150' r='3'/%3E%3Ccircle cx='200' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 260px;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+#menu:focus-visible ~ div label {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.card {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.3rem 0.85rem;
+  border-bottom: 2px solid var(--ink);
+  background: linear-gradient(180deg, #ffffff 0%, var(--silver) 55%, #e8ebf3 100%);
+  font-family: "VT323", monospace;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+.dots span {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.paper {
+  background-color: #fff;
+  background-image: repeating-linear-gradient(
+    transparent 0,
+    transparent 33px,
+    rgba(139, 143, 156, 0.22) 33px,
+    rgba(139, 143, 156, 0.22) 34px
+  );
+}
+
+.sticker-text {
+  color: #fff;
+  -webkit-text-stroke: 7px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--silver);
+  letter-spacing: 0.01em;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  background: var(--pearl);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+a.chip {
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+a.chip:hover {
+  transform: translateY(-2px);
+  background: var(--ink);
+  color: #fff;
+}
+
+.loader {
+  background: radial-gradient(circle at 30% 20%, #3a3a44 0%, var(--ink) 70%);
+  animation: loaderOut 0.6s ease 3s forwards;
+}
+.loader .card {
+  background: var(--silver);
+}
+
+.bar-track {
+  height: 2.2rem;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+.bar-fill {
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 20px);
+  animation: barFill 2.8s steps(14, end) forwards;
+}
+
+@property --p {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.pct {
+  counter-reset: pct var(--p);
+  animation: count 2.8s linear forwards;
+}
+.pct::after {
+  content: counter(pct) "%";
+}
+
+@keyframes barFill {
+  to { width: 100%; }
+}
+@keyframes count {
+  from { --p: 0; }
+  to { --p: 100; }
+}
+@keyframes loaderOut {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.7) rotate(20deg); opacity: 0.6; }
+}
+
+.float {
+  --r: 0deg;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--r) + 8deg)); }
+}
+
+.spin {
+  animation: spin 6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .twinkle, .float, .spin, .marquee-track { animation: none; }
+  .loader { animation-duration: 0.01s; animation-delay: 0.4s; }
+  .bar-fill { animation-duration: 0.01s; width: 100%; }
+  .pct { animation-duration: 0.01s; --p: 100; }
+}
+
+</style>
+</head>
+<body class="overflow-x-hidden font-body text-base text-ink antialiased">
+
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".35" stop-color="#9ea4b8"/>
+        <stop offset=".55" stop-color="#f2f4fa"/>
+        <stop offset=".8" stop-color="#7a8096"/>
+        <stop offset="1" stop-color="#e8ebf3"/>
+      </linearGradient>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" stroke="#0b0b0d" stroke-width=".6" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6 5.7 21.4l1.5-7.1L1.8 9.4l7.2-.8z" stroke="#0b0b0d" stroke-width="1" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="loader fixed inset-0 z-[100] flex items-center justify-center overflow-hidden p-5" role="status" aria-live="polite">
+    <svg class="twinkle absolute left-[12%] top-[14%] h-6 w-6" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+    <svg class="twinkle absolute right-[14%] top-[22%] h-9 w-9" style="animation-delay:.6s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+    <svg class="twinkle absolute bottom-[18%] left-[18%] h-8 w-8" style="animation-delay:1.1s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+    <svg class="twinkle absolute bottom-[12%] right-[20%] h-5 w-5" style="animation-delay:1.6s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+    <svg class="twinkle absolute right-[8%] top-[60%] h-4 w-4" style="animation-delay:.3s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+
+    <div class="card relative w-full max-w-sm">
+      <div class="titlebar">
+        <span>loading_me.exe</span>
+        <span class="dots" aria-hidden="true"><span></span><span></span></span>
+      </div>
+      <div class="px-6 pb-7 pt-6 text-center">
+        <svg class="spin mx-auto h-20 w-20" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+        <p class="mt-4 font-display text-3xl text-ink">hold on, twin</p>
+        <p class="font-pixel text-2xl">loading my proftfolio...</p>
+        <div class="bar-track mt-4"><div class="bar-fill"></div></div>
+        <p class="pct mt-2 font-pixel text-2xl"></p>
+        <p class="mt-3 font-hand text-2xl font-bold text-graphite">&ldquo;that&rsquo;s my deer!&rdquo; <span class="text-smoke">- daryl</span></p>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-50 border-b-2 border-ink bg-pearl/90 backdrop-blur">
+    <nav class="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3" aria-label="Main navigation">
+      <div class="flex items-center gap-1.5">
+        <svg class="twinkle h-6 w-6 sm:h-7 sm:w-7" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+        <svg class="float h-5 w-5" style="--r:-12deg" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+        <a href="#home" class="ml-1 inline-block font-display text-2xl text-ink transition-transform duration-200 hover:-rotate-3 [text-shadow:2px_2px_0_#c9ccd6]">angel b.</a>
+      </div>
+      <input id="menu" type="checkbox" class="peer sr-only">
+      <ul id="links" class="absolute left-0 top-full hidden w-full flex-col gap-1 border-b-2 border-ink bg-pearl p-4 text-lg font-bold peer-checked:flex md:static md:flex md:w-auto md:flex-row md:gap-2 md:border-0 md:bg-transparent md:p-0">
+        <li><a class="block rounded-full px-4 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white" href="#home">home</a></li>
+        <li><a class="block rounded-full px-4 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white" href="#video">video</a></li>
+        <li><a class="block rounded-full px-4 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white" href="#about">about</a></li>
+        <li><a class="block rounded-full px-4 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white" href="#skills">skills</a></li>
+        <li><a class="block rounded-full px-4 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white" href="#projects">projects</a></li>
+        <li><a class="block rounded-full px-4 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white" href="#contact">contact</a></li>
+        <li><a class="block rounded-full px-4 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white" href="#exhibit">exhibit visits </a></li>
+      </ul>
+      <div class="flex items-center gap-1.5">
+        <label for="menu" class="cursor-pointer rounded-lg border-2 border-ink bg-white px-3 py-1 font-pixel text-xl shadow-[3px_3px_0_#0b0b0d] md:hidden">menu</label>
+        <svg class="float hidden h-5 w-5 md:block" style="--r:12deg;animation-delay:.8s" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+        <svg class="twinkle hidden h-6 w-6 md:block sm:h-7 sm:w-7" style="animation-delay:1.2s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home" class="relative scroll-mt-16 overflow-hidden">
+      <svg class="float absolute left-[4%] top-8 h-10 w-10 md:h-14 md:w-14" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+      <svg class="float absolute bottom-10 left-[44%] hidden h-12 w-12 md:block" style="--r:15deg;animation-delay:1s" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-12 md:grid-cols-2 md:pb-24 md:pt-20">
+        <div class="order-2 md:order-1">
+          <p class="font-pixel text-2xl text-graphite sm:text-3xl">welcome to my lil chrome-y portfolio!!!</p>
+          <h1 class="mt-2 font-display text-5xl leading-[1.05] sticker-text sm:text-6xl lg:text-7xl">Angel L. Binibini</h1>
+
+          <p class="mt-6 max-w-md text-lg font-semibold sm:text-xl">wouldn't you like to know, weather boy? welcome to my portfolio! enjoy snooping around! HAHAHA</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" class="btn bg-ink text-white">see my projects</a>
+            <a href="#contact" class="btn bg-white">say hi</a>
+          </div>
+        </div>
+
+        <div class="group relative order-1 mx-auto w-full max-w-xs sm:max-w-sm md:order-2">
+          <svg class="float absolute -right-3 -top-6 z-10 h-16 w-16 sm:-right-6 sm:h-20 sm:w-20" style="--r:12deg" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+          <svg class="twinkle absolute -left-3 bottom-24 z-10 h-9 w-9" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+          <div class="card rotate-2 transition-transform duration-300 hover:-rotate-2 hover:scale-[1.03]">
+            <div class="titlebar">
+              <span>me.jpg</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+            <img src="images/my profile pic.jpg" alt="My Profile Picture" width="640" height="800" class="aspect-[4/5] w-full object-cover">
+          </div>
+          <p class="absolute -bottom-5 -left-2 -rotate-6 rounded-md transition-transform duration-300 group-hover:-rotate-12 border-2 border-ink bg-white px-3 py-0.5 font-hand text-2xl font-bold shadow-[3px_3px_0_#0b0b0d] sm:-left-6">that's me!</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="overflow-hidden border-y-2 border-ink bg-ink py-2 text-pearl" aria-hidden="true">
+      <div class="marquee-track font-pixel text-2xl">
+        <span class="whitespace-nowrap px-4">y2k &#10022; code &#10022; design &#10022; &ldquo;shoot me again? you best pray I&rsquo;m dead.&rdquo; &#10022; stay sparkly &#10022; made with love &#10022; y2k &#10022; code &#10022; design &#10022; &ldquo;shoot me again? you best pray I&rsquo;m dead.&rdquo; &#10022; stay sparkly &#10022; made with love &#10022; </span>
+        <span class="whitespace-nowrap px-4">y2k &#10022; code &#10022; design &#10022; &ldquo;shoot me again? you best pray I&rsquo;m dead.&rdquo; &#10022; stay sparkly &#10022; made with love &#10022; y2k &#10022; code &#10022; design &#10022; &ldquo;shoot me again? you best pray I&rsquo;m dead.&rdquo; &#10022; stay sparkly &#10022; made with love &#10022; </span>
+      </div>
+    </div>
+
+    <section id="video" class="mx-auto max-w-4xl scroll-mt-16 px-5 py-16 md:py-24">
+      <h2 class="font-display text-4xl sticker-text sm:text-5xl">meet me in 30 seconds</h2>
+      <p class="mt-3 font-hand text-2xl text-graphite">press play, I'll introduce myself and show you my project</p>
+      <div class="card mt-8">
+        <div class="titlebar">
+          <span>intro.mp4 - media player</span>
+          <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+
+        <video class="aspect-video w-full bg-ink" controls playsinline preload="metadata" poster="https://placehold.co/1280x720/0b0b0d/c9ccd6.png?text=intro+video">
+          <source src="video/my intro.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section id="about" class="relative scroll-mt-16 overflow-hidden px-5 py-16 md:py-24">
+      <svg class="twinkle absolute right-[6%] top-10 h-8 w-8" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display text-4xl sticker-text sm:text-5xl">about me</h2>
+        <div class="mt-10 grid gap-10 md:grid-cols-5">
+          <article class="card lift paper md:col-span-3">
+            <div class="titlebar">
+              <span>my_story.txt</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+
+            <div class="space-y-8 px-5 py-6 text-lg font-semibold sm:px-8">
+              <p>I'm Angel! I'm 19 years of age, and I grew up in the Barangay of San Jose here in Roxas City! There's not much to tell about growing up here, aside from being in the city, but still being far from THE city and being surrounded by woods and rice fields and living only a kilometer away from the stinky city landfill. </p>
+              <p>Honestly, there's not much stuff going on in my life. Some people might consider me boring but that's just what I am! I'm also not the type of person to approach you first as I can be very antisocial sometimes, but I'd sure appreciate people who try to interact with me. If you'd ask me about my hobbies, it'll include a lot of going around and visiting places, and I like beaches and the night city the most! Also, I sure do like listening to some good music, I listen to anything that sounds good to me but I lean more on R&B, Hip-Hop and Classic Pop Songs!</p>
+              <p>Well, I got my way around tech as my favorite thing when I was a kid around 2013 was our laptop, which I then grew up into liking working around them. However, I can't stay that I am very much of a tech-savy person, but I know some decent amount of knowledge about them  .</p>
+              <p>And honestly, the only thing that keeps me going is my dream of having a worthy and meaningful life in the future!</p>
+            </div>
+            <p class="px-5 pb-6 font-hand text-3xl text-graphite sm:px-8">don't overthink it, things will get better!</p>
+          </article>
+
+          <div class="grid grid-cols-2 gap-6 md:col-span-2 md:grid-cols-1">
+            <figure class="rotate-[-3deg] transition-transform duration-300 hover:rotate-0 hover:scale-105 rounded-md border-2 border-ink bg-white p-2 pb-4 shadow-[5px_5px_0_#0b0b0d]">
+              <img src="images/me lol.jpg" alt="my ✨retro✨ pics" width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <figcaption class="mt-2 text-center font-hand text-xl font-bold">das me!!!</figcaption>
+            </figure>
+            <figure class="rotate-[3deg] transition-transform duration-300 hover:rotate-0 hover:scale-105 rounded-md border-2 border-ink bg-white p-2 pb-4 shadow-[5px_5px_0_#0b0b0d]">
+              <img src="images/TWD.jpg" alt="Placeholder for a photo of my hometown" width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <figcaption class="mt-2 text-center font-hand text-xl font-bold">my comfort show 💖</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="card lift mt-12 w-full md:col-span-3">
+          <div class="titlebar">
+            <span>my_all_time_favorites!.exe</span>
+            <span class="dots" aria-hidden="true"><span></span><span></span></span>
+          </div>
+          <ul class="flex flex-wrap items-center gap-3 p-5">
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/sims4.jpg" alt="Sims 4" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎵'">
+              <span>Sims 4</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/friends.jpeg" alt="My Frens" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎮'">
+              <span> My Friends</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/The Walking Dead.jpg" alt="TWD" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎮'">
+              <span>The Walking Dead</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/hildafuracao.webp" alt="Hilda Furacao" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=📺'">
+              <span>Hilda Furacao</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/jacketpotatooo.jpg" alt="Potato" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🍿'">
+              <span>Jacket Potato</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/breadbasket.jpg" alt="Bread Basket" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎮'">
+              <span>Bread Basket</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/cakeee.jpg" alt="Cakee" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎮'">
+              <span>Caramel and Chocolate Cake</span>
+            </li>
+              <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/makisushi.jpg" alt="Maki" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎮'">
+              <span>Maki Sushi</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/makisushi.jpg" alt="Maki" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎮'">
+              <span>Puto Bumbong & Siomai</span>
+            </li>
+            <li class="chip flex items-center gap-2 pr-4 pl-2 py-1.5">
+              <img src="images/beach.jpg" alt="Beach" class="h-6 w-6 rounded border border-ink object-cover" onerror="this.src='https://placehold.co/100x100/d6d9e2/0b0b0d.png?text=🎮'">
+              <span>Beach</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-16 md:py-24">
+      <h2 class="font-display text-4xl sticker-text sm:text-5xl">skills &amp; tools</h2>
+      <p class="mt-3 font-hand text-2xl text-graphite">the stuff I actually use</p>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        <article class="card lift">
+          <div class="titlebar"><span>design.folder</span></div>
+          <ul class="flex flex-wrap gap-2 p-5">
+            <li class="chip">Figma</li>
+            <li class="chip">Canva</li>
+            <li class="chip">PicsArt</li>
+            <li class="chip">HTML & CSS</li>
+          </ul>
+        </article>
+        <article class="card lift">
+          <div class="titlebar"><span>frontend.folder</span></div>
+          <ul class="flex flex-wrap gap-2 p-5">
+            <li class="chip">HTML</li>
+            <li class="chip">CSS</li>
+            <li class="chip">+ Tailwind</li>
+            <li class="chip">Figma Prototypes</li>
+          </ul>
+        </article>
+        <article class="card lift">
+          <div class="titlebar"><span>workflow_and_backend.folder</span></div>
+          <ul class="flex flex-wrap gap-2 p-5">
+            <li class="chip">VS Code</li>
+            <li class="chip">Git &amp; GitHub</li>
+            <li class="chip">Python</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="border-y-2 border-ink bg-ink px-5 py-6 text-center" aria-hidden="true">
+      <p class="mx-auto max-w-3xl font-pixel text-2xl leading-tight text-pearl sm:text-3xl">&ldquo;I might be the one walking away, but you&rsquo;re the one who&rsquo;s leaving. Again.&rdquo;</p>
+      <p class="mt-1 font-hand text-xl text-silver">- Daryl Dixon, The Walking Dead</p>
+    </div>
+
+    <section id="projects" class="relative scroll-mt-16 overflow-hidden px-5 py-16 md:py-24">
+      <svg class="float absolute left-[3%] top-10 hidden h-12 w-12 md:block" style="--r:-10deg" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display text-4xl sticker-text sm:text-5xl md:text-center">my projects</h2>
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+
+          <article class="card lift md:col-span-2">
+            <div class="titlebar">
+              <span>project_01 - vui_campus_helpsite.fig</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div>
+              <img src="images/vuihome.png" alt="VUI Campus Helpsite Homescreen
+              " width="1000" height="583" class="block h-auto w-full border-b-2 border-ink">
+              <div class="flex flex-col p-5 sm:p-6">
+                <h3 class="font-display text-3xl text-ink">VUI Campus Helpsite</h3>
+                <p class="mt-2 font-semibold">This is a prototype I made of a student Campus helpsite where students' can get the needed help for their concerns by either using the help guides, asking an AI, seeking help from a bot, or submitting a ticket for an agent to help them out.</p>
+                <p class="mt-4 -rotate-1 rounded-md border-2 border-dashed border-smoke bg-pearl p-3 font-hand text-2xl text-graphite">I built this for our final project in PT1 Professional Track. Although it was a bit crucial to make cause it's almost like a system but without backend processes and it should have a systematic workflow, I actually did enjoyed the whole process of making the logo, choosing the colors, fonts, doing the layout and prototyping; and I'm not gonna lie, it made me like Figma even more and I find it fun and enjoyable!</p>
+                <dl class="mt-4 space-y-3">
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">My role:</dt>
+                    <dd class="font-bold">UI/UX Design, Project Manager & ITIL Workflow</dd>
+                  </div>
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">Tools used:</dt>
+                    <dd><ul class="mt-1 flex flex-wrap gap-2"><li class="chip">Figma</li></ul></dd>
+                  </div>
+                </dl>
+                <ul class="mt-auto grid grid-cols-3 gap-3 pt-5">
+                  <li><img src="images/vuiroles.png" alt="VUI Role Selector" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink bg-white object-contain"></li>
+                  <li><img src="images/vuilogin.png" alt="VUI Log-in" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink bg-white object-contain"></li>
+                  <li><img src="images/vuitickets.png" alt="VUI Tickets" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink bg-white object-contain"></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card lift md:col-span-2">
+            <div class="titlebar">
+              <span>project_02 - music_artist_wall.grid</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div>
+              <img src="images/gridfull.png" alt="Music Grid Wall" width="1000" height="583" class="block h-auto w-full border-b-2 border-ink">
+              <div class="flex flex-col p-5 sm:p-6">
+                <h3 class="font-display text-3xl text-ink">The Soundtrack to My Life!</h3>
+                <p class="mt-2 font-semibold">This is an HTML / CSS project that I made halfway through the semester. It is a grid wall of the artists that I like to listen to. It features 8 of my top music artists from varying genres, and also includes my spotify playlist featuring those artist.</p>
+                <p class="mt-4 -rotate-1 rounded-md border-2 border-dashed border-smoke bg-pearl p-3 font-hand text-2xl text-graphite">This is a project that I had to rethink for more than 30 times as an indecisive person. The first challenge was thinking what theme should I go for, next is how would I lay them out on the grid, then which photos of them should I use cause there were so many photos to choose from, and what should be my color scheme. Overall I am pretty satisfied by how it turned out at the end even though I was rushing it. </p>
+                <dl class="mt-4 space-y-3">
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">My role:</dt>
+                    <dd class="font-bold">Coder</dd>
+                  </div>
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">Tools used:</dt>
+                    <dd><ul class="mt-1 flex flex-wrap gap-2"><li class="chip">HTML & CSS</li></ul></dd>
+                  </div>
+                </dl>
+                <ul class="mt-auto grid grid-cols-3 gap-3 pt-5">
+                  <li><img src="images/gridframe.png" alt="Grid Overview" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                  <li><img src="images/gridplaylist.png" alt="Grid Playlist" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                  <li><img src="images/gridrecordplayer.png" alt="Grid Record" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card lift md:col-span-2">
+            <div class="titlebar">
+              <span>project_03 - business_card.code</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div>
+              <img src="images/bcfull.png" alt="Business Card" width="1000" height="583" class="block h-auto w-full border-b-2 border-ink">
+              <div class="flex flex-col p-5 sm:p-6">
+                <h3 class="font-display text-3xl text-ink">My Business Card</h3>
+                <p class="mt-2 font-semibold">This is an html and css business card that I made early into the semester. It features a deep cyan and blue color scheme, clean fonts and an organized layout that gives it a clean and professional look.</p>
+                <p class="mt-4 -rotate-1 rounded-md border-2 border-dashed border-smoke bg-pearl p-3 font-hand text-2xl text-graphite">The design is pretty simple but I won't deny that it was a bit tedious to make as I had so many back and forths on deciding what color should I choose, what layout should I do, should the profile picture be circle or square shaped? and thankfully I was able to decide at the end haha LOL.</p>
+                <dl class="mt-4 space-y-3">
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">My role:</dt>
+                    <dd class="font-bold">Coder</dd>
+                  </div>
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">Tools used:</dt>
+                    <dd><ul class="mt-1 flex flex-wrap gap-2"><li class="chip">HTML & CSS</li></ul></dd>
+                  </div>
+                </dl>
+                <ul class="mt-auto grid grid-cols-3 gap-3 pt-5">
+                  <li><img src="images/bcframe.png" alt="Business Card" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                  <li><img src="images/bchtmlcode.png" alt="Business Card HTML code" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                  <li><img src="images/bccsscode.png" alt="Business Card CSS Code" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          
+          <article class="card lift md:col-span-2">
+            <div class="titlebar">
+              <span>project_04 - webwarp_vintage.fig</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div>
+              <img src="images/wwvhome.png" alt="WebWarp Vintage Home Screen" width="1000" height="583" class="block h-auto w-full border-b-2 border-ink">
+              <div class="flex flex-col p-5 sm:p-6">
+                <h3 class="font-display text-3xl text-ink">WebWarp Vintage</h3>
+                <p class="mt-2 font-semibold">A Y2K depop-style thrift shop I designed in Figma, with a login screen, a home page and separate pages for tops and bottoms, decorated with chrome hearts and stars.</p>
+                <p class="mt-4 -rotate-1 rounded-md border-2 border-dashed border-smoke bg-pearl p-3 font-hand text-2xl text-graphite">This project was in first year and this was my first time with Figma! It was fun to use and it reminds me of editing in PicsArt sp I got the hang of it so quickly and easily and Mrs. Chu gave me a good drade on this!</p>
+                <dl class="mt-4 space-y-3">
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">My role:</dt>
+                    <dd class="font-bold">UI design and Clickable Prototype</dd>
+                  </div>
+                  <div>
+                    <dt class="font-pixel text-xl text-smoke">Tools used:</dt>
+                    <dd><ul class="mt-1 flex flex-wrap gap-2"><li class="chip">Figma</li></ul></dd>
+                  </div>
+                </dl>
+                <ul class="mt-auto grid grid-cols-3 gap-3 pt-5">
+                  <li><img src="images/wwvlogin.png" alt="WebWarp Vintage login screen" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                  <li><img src="images/wwvtops.png" alt="WebWarp Vintage tops" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                  <li><img src="images/wwvbottoms.png" alt="WebWarp Vintage bottoms" width="400" height="300" loading="lazy" class="aspect-[4/3] w-full rounded-md border-2 border-ink object-cover object-top"></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="exhibit" class="relative scroll-mt-16 overflow-hidden px-5 py-16 md:py-24">
+      <svg class="twinkle absolute right-[7%] top-10 h-8 w-8" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+      <svg class="float absolute bottom-10 left-[4%] hidden h-12 w-12 md:block" style="--r:-12deg;animation-delay:.7s" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display text-4xl sticker-text sm:text-5xl">exhibit visit</h2>
+        <p class="mt-3 font-hand text-2xl text-graphite">proof I was there</p>
+
+        <ul class="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-6">
+          <li>
+            <figure class="rotate-[-3deg] rounded-md border-2 border-ink bg-white p-2 pb-4 shadow-[5px_5px_0_#0b0b0d] transition-transform duration-300 hover:rotate-0 hover:scale-105">
+              <img src="images/exhibit1.jpg" alt="on our first exhibit!" width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <figcaption class="mt-2 text-center font-hand text-xl font-bold">our first exhibit was the mystery solving arcade in which I successfully solved the case!</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="rotate-[2deg] rounded-md border-2 border-ink bg-white p-2 pb-4 shadow-[5px_5px_0_#0b0b0d] transition-transform duration-300 hover:rotate-0 hover:scale-105">
+              <img src="images/exhibit2.jpg" alt="Placeholder for photo 2 from the exhibit" width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <figcaption class="mt-2 text-center font-hand text-xl font-bold">next, exhibit was a fighting game where R Gee defeated the opponent!</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="rotate-[-2deg] rounded-md border-2 border-ink bg-white p-2 pb-4 shadow-[5px_5px_0_#0b0b0d] transition-transform duration-300 hover:rotate-0 hover:scale-105">
+              <img src="images/exhibit3.jpg" alt="Placeholder for photo 3 from the exhibit" width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover">
+              <figcaption class="mt-2 text-center font-hand text-xl font-bold">lastly, we played the slot machine where R Gee won but I lost not once, but two times 🫥 </figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <article class="card lift paper mt-14 max-w-3xl">
+          <div class="titlebar">
+            <span>my_exhibit_story.txt</span>
+            <span class="dots" aria-hidden="true"><span></span><span></span></span>
+          </div>
+          <div class="space-y-6 px-5 py-6 text-lg font-semibold sm:px-8">
+            <p>I really enjoyed all of the exhibits that I visited! Everyone had such creative ideas for their projects, and I liked how each one had something different to offer. The games were fun to play, and I had a good time trying out all the different activities. It was also nice to see the effort everyone put into their work and how they turned their ideas into something others could actually experience and enjoy.</p>
+            <p>One thing I found really interesting was the use of QR codes and hand and face tracking. I learned how these features can be used in games to make them more interactive and fun for the players. I honestly didn't think about how these technologies could be used in such creative ways, so it was nice to see them in action. It also gave me some ideas about what I could try creating in the future.</p>
+            <p>For next year, I would also love to create fun games and innovative programs that are enjoyable but also useful. Maybe we could even have something like a mini hackathon! Nothing too complicated, though, and hopefully not something we have to do on the spot, haha. It would be nice to have more time to plan and work on our ideas before presenting them. I also hope we can create something that we could share with other people and students so they can try it out and enjoy it too.</p>
+          </div>
+          <ul class="flex flex-wrap gap-2 px-5 pb-6 sm:px-8">
+            <li class="chip">ITE 1 exhibit</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="relative scroll-mt-16 overflow-hidden px-5 py-16 md:py-24">
+      <svg class="twinkle absolute left-[8%] top-12 h-8 w-8" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" fill="url(#chrome)"/></svg>
+      <svg class="float absolute bottom-12 right-[8%] h-12 w-12" style="--r:10deg;animation-delay:.5s" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" fill="url(#chrome)"/></svg>
+      <div class="card relative mx-auto max-w-2xl">
+        <div class="titlebar">
+          <span>new_message</span>
+          <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+        <div class="px-6 pb-10 pt-8 text-center sm:px-10">
+          <h2 class="font-display text-4xl sticker-text sm:text-5xl">let's talk</h2>
+
+          <p class="mx-auto mt-5 max-w-md text-lg font-semibold sm:text-xl">Write a short closing line here, something that sounds like you.</p>
+          <a href="angellb@filamer.edu.ph" class="btn mt-8 bg-ink px-8 text-white">email meee</a>
+          <ul class="mt-8 flex flex-wrap justify-center gap-3">
+            <li><a class="chip" href="https://github.com/angelb-creator" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a class="chip" href="https://www.instagram.com/angelkxw?knvt=cHNmaTkyYWhodXkw" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a class="chip" href="https://www.facebook.com/angel.binibiniiii" target="_blank" rel="noopener">Facebook</a></li>
+        
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t-2 border-ink bg-ink px-5 py-5 text-center font-pixel text-xl text-pearl">
+    <p>&copy; 2026 Angel L. Binibini &#10022; stay a yn (young noble) &#10022; made with glitters n squishies </p>
+  </footer>
+
+</body>
+</html>
